@@ -1,0 +1,17 @@
+export const WINE_ITEMS = [
+    'Good Wine'
+];
+
+export const LEGENDARY_ITEMS = [
+    'B-DAWG Keychain'
+];
+
+export const BACKSTAGE_ITEMS = [
+    'Backstage passes for Re:Factor',
+    'Backstage passes for HAXX'
+];
+
+export const MAX_QUALITY = 50;
+export const MIN_QUALITY = 0;
+export const BASE_DEGRADATION = -1;
+export const EXPIRED_DEGRADATION = -2;
