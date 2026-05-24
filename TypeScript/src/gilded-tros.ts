@@ -1,6 +1,6 @@
 import { Item } from './item';
-import { isBackstagePass, isGoodWine, isLegendary } from './util';
-import { BACKSTAGE_BONUS_THRESHOLD, BACKSTAGE_SUPER_BONUS_THRESHOLD, BASE_DEGRADATION, EXPIRED_DEGRADATION, MAX_QUALITY, MIN_QUALITY } from './const';
+import { isBackstagePass, isGoodWine, isLegendary, isSmellyItem } from './util';
+import { BACKSTAGE_BONUS_THRESHOLD, BACKSTAGE_SUPER_BONUS_THRESHOLD, BASE_DEGRADATION, EXPIRED_DEGRADATION, MAX_QUALITY, MIN_QUALITY, SMELLY_MULTIPLIER } from './const';
 
 export class GildedTros {
 
@@ -31,6 +31,12 @@ export class GildedTros {
 
         if (isBackstagePass(item)) {
             return this.getBackstageQualityIncrease(item);
+        }
+
+        if (isSmellyItem(item)) {
+            return item.sellIn <= 0
+                ? EXPIRED_DEGRADATION * SMELLY_MULTIPLIER
+                : BASE_DEGRADATION * SMELLY_MULTIPLIER;
         }
 
         return item.sellIn <= 0

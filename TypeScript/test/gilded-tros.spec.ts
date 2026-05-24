@@ -1,5 +1,6 @@
 import { Item } from '../src/item';
 import { GildedTros } from '../src/gilded-tros';
+import { SMELLY_ITEMS } from '../src/const';
 
 describe('Normal items', () => {
     it('decreases quality and sellIn by 1 before sell date', () => {
@@ -184,5 +185,47 @@ describe('Legendary item(s) - B-DAWG Keychain', () => {
 
         expect(items[0].sellIn).toBe(5);
         expect(items[0].quality).toBe(80);
+    });
+});
+
+describe('Smelly items', () => {
+    it('decreases quality by 2 before sell date', () => {
+        const items = [new Item('Duplicate Code', 10, 20)];
+        const gildedTros = new GildedTros(items);
+
+        gildedTros.updateQuality();
+
+        expect(items[0].quality).toBe(18);
+        expect(items[0].sellIn).toBe(9);
+    });
+
+    it('decreases quality by 4 after sell date', () => {
+        const items = [new Item('Duplicate Code', 0, 20)];
+        const gildedTros = new GildedTros(items);
+
+        gildedTros.updateQuality();
+
+        expect(items[0].quality).toBe(16);
+        expect(items[0].sellIn).toBe(-1);
+    });
+
+    it('never has negative quality', () => {
+        const items = [new Item('Duplicate Code', 10, 1)];
+        const gildedTros = new GildedTros(items);
+
+        gildedTros.updateQuality();
+
+        expect(items[0].quality).toBe(0);
+    });
+
+    it('applies smelly behavior to all smelly item names', () => {
+        const items = SMELLY_ITEMS.map(itemName => new Item(itemName, 10, 20));
+        const gildedTros = new GildedTros(items);
+
+        gildedTros.updateQuality();
+
+        items.forEach(item => {
+            expect(item.quality).toBe(18);
+        });
     });
 });
