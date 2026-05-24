@@ -175,6 +175,15 @@ describe('Legendary item(s) - B-DAWG Keychain', () => {
         expect(items[0].quality).toBe(80);
     });
 
+    it('corrects quality to 80 if initialized incorrectly', () => {
+        const items = [new Item('B-DAWG Keychain', 10, 50)];
+        const gildedTros = new GildedTros(items);
+
+        gildedTros.updateQuality();
+
+        expect(items[0].quality).toBe(80);
+    });
+
     it('keeps legendary item unchanged over multiple days', () => {
         const items = [new Item('B-DAWG Keychain', 5, 80)];
         const gildedTros = new GildedTros(items);

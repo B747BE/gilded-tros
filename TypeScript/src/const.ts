@@ -18,6 +18,7 @@ export const SMELLY_ITEMS = [
 ];
 
 export const MAX_QUALITY = 50;
+export const LEGENDARY_QUALITY = 80;
 export const MIN_QUALITY = 0;
 export const BASE_DEGRADATION = -1;
 export const EXPIRED_DEGRADATION = -2;
